@@ -11,7 +11,7 @@ import {
   where,
 } from 'firebase/firestore';
 import { Camera, CameraOff, LogOut, Mic, MicOff, Send } from 'lucide-react';
-import { CSSProperties, useEffect, useRef, useState } from 'react';
+import { CSSProperties, useCallback, useEffect, useRef, useState } from 'react';
 import { db } from '@/lib/firebase';
 import { sessionId } from '@/lib/session';
 import { Button } from '@/components/ui/button';
@@ -416,11 +416,8 @@ function ParticipantTile({
   onToggleMic,
   stream,
 }: ParticipantTileProps) {
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-
-  useEffect(() => {
-    if (!videoRef.current) return;
-    videoRef.current.srcObject = stream;
+  const videoRef = useCallback((node: HTMLVideoElement | null) => {
+    if (node) node.srcObject = stream;
   }, [stream]);
 
   return (
