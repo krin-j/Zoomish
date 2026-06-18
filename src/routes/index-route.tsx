@@ -132,7 +132,7 @@ function LandingPage() {
 
         <div className="flex gap-3">
           <Button
-            className="flex-1"
+            className="flex-1 border-slate-300 text-slate-950 hover:bg-slate-100"
             disabled={pending}
             onClick={() => resetTo('landing')}
             type="button"
